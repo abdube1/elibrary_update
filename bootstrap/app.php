@@ -16,6 +16,8 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        // Railway terminates HTTPS at its edge; without this, asset and form URLs are http://.
+        $middleware->trustProxies(at: '*');
         $middleware->web(append: [SetLocale::class, SharePageBackground::class]);
         $middleware->alias([
             'active' => EnsureUserIsActive::class,
