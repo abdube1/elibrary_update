@@ -6,10 +6,10 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && docker-php-ext-install pdo_mysql zip mbstring xml curl bcmath \
     && rm -rf /var/lib/apt/lists/*
 
-# Listen on port 8080
+# Make Apache listen on port 8080
 RUN sed -i 's/Listen 80/Listen 8080/' /etc/apache2/ports.conf
 
-# Enable rewrite and configure default VirtualHost for Laravel public/
+# Configure VirtualHost on 8080 pointing to Laravel /public
 RUN a2enmod rewrite && \
     echo '<VirtualHost *:8080>' > /etc/apache2/sites-available/000-default.conf && \
     echo '    DocumentRoot /var/www/html/public' >> /etc/apache2/sites-available/000-default.conf && \
@@ -19,20 +19,19 @@ RUN a2enmod rewrite && \
     echo '    </Directory>' >> /etc/apache2/sites-available/000-default.conf && \
     echo '</VirtualHost>' >> /etc/apache2/sites-available/000-default.conf
 
-# Copy Composer
+# Composer
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 
-# Copy project
 WORKDIR /var/www/html
 COPY . .
 
-# Install dependencies
 RUN composer install --no-dev --optimize-autoloader --no-interaction
-
-# Storage link & permissions
 RUN php artisan storage:link || true
 RUN chown -R www-data:www-data /var/www/html/storage /var/www/html/bootstrap/cache
 
 EXPOSE 8080
 
-CMD php artisan migrate --force ; php artisan db:seed --class=LibrarySeeder --force ; apache2-foreground
+# Start script that keeps Apache in foreground as PID 1
+RUN printf "#!/bin/sh\nphp artisan migrate --force\nphp artisan db:seed --class=LibrarySeeder --force\nexec apache2-foreground\n" > /start.sh && chmod +x /start.sh
+
+CMD ["/start.sh"]
