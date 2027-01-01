@@ -14,6 +14,11 @@ class LibrarySeeder extends Seeder
 {
     public function run(): void
     {
+        // The start command seeds on every boot; only fill an empty library.
+        if (User::query()->exists()) {
+            return;
+        }
+
         $main = Branch::create(['name' => 'Main', 'code' => 'MAIN', 'address' => 'Main Campus']);
         $science = Branch::create(['name' => 'Science', 'code' => 'SCI', 'address' => 'Science Faculty']);
 
