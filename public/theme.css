@@ -1,0 +1,42 @@
+/* Soft aurora for app pages; deep aurora for sign-in pages and dark mode */
+body {
+    background-image:
+        radial-gradient(40rem 30rem at 0% 0%, rgba(16,185,129,.18), transparent 70%),
+        radial-gradient(36rem 30rem at 100% 30%, rgba(245,158,11,.16), transparent 70%),
+        radial-gradient(40rem 32rem at 40% 100%, rgba(244,63,94,.12), transparent 70%) !important;
+    background-attachment: fixed !important;
+}
+body.auth-page, [data-theme="dark"] body {
+    background-color: #041f1e !important;
+    background-image:
+        radial-gradient(38rem 32rem at 10% 10%, rgba(16,185,129,.50), transparent 70%),
+        radial-gradient(34rem 30rem at 95% 55%, rgba(245,158,11,.32), transparent 70%),
+        radial-gradient(40rem 30rem at 50% 105%, rgba(225,29,72,.32), transparent 70%) !important;
+}
+body.auth-page { min-height: 100vh; height: auto !important; }
+.pw-wrap { position: relative; display: block; }
+.pw-wrap input { padding-right: 3rem !important; }
+.pw-wrap button.pw-toggle {
+    position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
+    width: auto; margin: 0; padding: 6px; background: none; border: 0; color: #64748b; cursor: pointer; line-height: 0;
+}
+input[type="password"]::-ms-reveal,
+input[type="password"]::-ms-clear { display: none; }
+.theme-btn {
+    width: 44px !important;
+    height: 44px !important;
+    padding: 10px !important;
+    border: 0 !important;
+    border-radius: 50% !important;
+    background: #6b5cff !important;
+    color: #fff !important;
+}
+[data-theme="dark"] .theme-btn { background: #191925 !important; color: #f8fafc !important; }
+.theme-btn svg { width: 24px !important; height: 24px !important; }
+.glow-word {
+    background: linear-gradient(90deg, #059669, #d97706, #e11d48, #059669) 0 0 / 300% 100%;
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    animation: glow-word 7s linear infinite;
+}
+@keyframes glow-word { to { background-position: 300% 0; } }
+@media (prefers-reduced-motion: reduce) { .glow-word { animation: none; } }
